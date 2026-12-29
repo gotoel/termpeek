@@ -1,0 +1,313 @@
+/* Classic layout chrome and shape. Colours come from theme tokens only. */
+[data-layout="classic"] {
+  --radius-sm: 3px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --row-h: calc(24px * var(--ui-scale));
+}
+
+.classic {
+  display: grid;
+  grid-template-rows: calc(26px * var(--ui-scale)) calc(52px * var(--ui-scale)) minmax(0, 1fr) var(--statusbar-h);
+  height: 100%;
+  width: 100%;
+  font-size: calc(12px * var(--ui-scale));
+}
+
+.c-menubar {
+  background: var(--bg-raised);
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  gap: 2px;
+  min-width: 0;
+  /* A shade darker than the toolbar. Not filter: brightness(), which makes a stacking context
+     and traps the open menu under the toolbar and sidebar. */
+  background: color-mix(in srgb, var(--bg-raised) 94%, black);
+}
+[data-mode="light"] .c-menubar {
+  background: var(--status-bg);
+}
+.c-menubar .menu-btn {
+  height: calc(22px * var(--ui-scale));
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+.c-menubar .menu-btn:hover,
+.c-menubar .menu-btn[aria-expanded="true"] {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.c-toolbar {
+  background: var(--bg-raised);
+  display: flex;
+  align-items: stretch;
+  padding: 3px 6px;
+  gap: 2px;
+  min-width: 0;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 2px var(--shadow);
+  position: relative;
+  z-index: 2;
+}
+.c-tb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 62px;
+  border-radius: var(--radius-md);
+  color: var(--text);
+}
+.c-tb .icon {
+  color: var(--text-muted);
+}
+.c-tb span {
+  font-size: calc(11px * var(--ui-scale));
+  line-height: 1;
+}
+.c-tb:hover {
+  background: var(--bg-hover);
+}
+.c-tb:hover .icon {
+  color: var(--accent-fg);
+}
+.c-tb-sep {
+  width: 1px;
+  background: var(--border);
+  margin: 8px 4px;
+}
+
+.c-body {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 0;
+  min-width: 0;
+}
+.c-side {
+  background: var(--bg-panel);
+  display: grid;
+  grid-template-rows: calc(38px * var(--ui-scale)) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  min-width: 0;
+  border-right: 1px solid var(--border);
+}
+.c-qc {
+  display: flex;
+  align-items: center;
+  padding: 5px 6px;
+  background: var(--bg-well);
+  border-bottom: 1px solid var(--border);
+}
+.c-qc .quick-connect {
+  flex: 1;
+}
+.c-qc .btn-primary {
+  height: calc(28px * var(--ui-scale));
+  padding: 0 10px;
+}
+.c-side-main {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  min-height: 0;
+}
+.c-rail {
+  background: var(--bg-well);
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+  border-right: 1px solid var(--border);
+}
+.c-rail button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 0;
+  color: var(--text-muted);
+  position: relative;
+}
+.c-rail button span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: calc(11px * var(--ui-scale));
+  line-height: 1;
+}
+.c-rail button:hover {
+  color: var(--text);
+  background: var(--bg-panel);
+}
+.c-rail button.on {
+  color: var(--text);
+  background: var(--bg-panel);
+}
+.c-rail button.on::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+}
+.c-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.c-panel-head {
+  display: flex;
+  align-items: center;
+  height: calc(30px * var(--ui-scale));
+  padding: 0 8px 0 10px;
+  flex: none;
+}
+.c-panel-head h2 {
+  font-size: calc(12px * var(--ui-scale));
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.c-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+.c-keep {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.c-keep[hidden] {
+  display: none;
+}
+.classic .host-text .name {
+  font-size: calc(13px * var(--ui-scale));
+  line-height: calc(17px * var(--ui-scale));
+}
+
+.c-main {
+  display: grid;
+  grid-template-rows: calc(32px * var(--ui-scale)) minmax(0, 1fr) calc(28px * var(--ui-scale));
+  min-height: 0;
+  min-width: 0;
+  background: var(--term-bg);
+}
+.c-main .tabstrip {
+  background: var(--bg-app);
+  padding-left: 4px;
+  border-bottom: 1px solid var(--border);
+}
+.classic .tab.on {
+  background: var(--term-bg);
+  margin-bottom: -1px;
+}
+.classic .tab.on::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--accent);
+}
+.classic .tab:hover:not(.on) {
+  background: var(--bg-panel);
+}
+.classic .tab.on .tab-label {
+  color: var(--term-fg);
+}
+.classic .tab.on .tab-x {
+  color: var(--ansi-8);
+}
+.c-view {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+}
+.c-foot {
+  background: var(--bg-app);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 10px;
+  color: var(--text-muted);
+  min-width: 0;
+  border-top: 1px solid var(--border);
+}
+.c-foot-acts {
+  margin-left: auto;
+  display: flex;
+  gap: 2px;
+}
+
+.c-status {
+  background: var(--status-bg);
+  color: var(--status-text);
+  display: flex;
+  align-items: center;
+  font-size: calc(11px * var(--ui-scale));
+  padding: 0 4px;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+}
+.c-status .status-item .icon {
+  color: var(--status-text);
+  opacity: 0.8;
+}
+.c-status .status-item.primary.ok .icon {
+  color: var(--ok);
+  opacity: 1;
+}
+
+@media (max-width: 860px) {
+  .c-body {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .c-tb {
+    width: 52px;
+  }
+  .c-hint,
+  .hide-narrow {
+    display: none;
+  }
+}
+
+/* Local terminal toolbar button with a shell-list caret. No filter/transform here: the open menu must not be trapped. */
+.c-tb-split {
+  display: flex;
+  position: relative;
+}
+.c-tb-split .c-tb {
+  width: 62px;
+}
+.c-tb-caret {
+  /* static, so the open list anchors to .c-tb-split and starts under the button */
+  position: static;
+}
+.c-tb-caret .menu-btn {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+.c-tb-caret .menu-btn:hover,
+.c-tb-caret .menu-btn[aria-expanded="true"] {
+  background: var(--bg-hover);
+  color: var(--text);
+}

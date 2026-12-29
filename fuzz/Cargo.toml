@@ -1,0 +1,69 @@
+[package]
+name = "termpeek-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+# Not part of the main workspace (see `exclude` in the root Cargo.toml); it needs
+# nightly and libFuzzer and must never affect normal builds or Cargo.lock.
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+tempfile = "3"
+russh = { version = "0.66.2", default-features = false, features = ["ring"] }
+termpeek-import = { path = "../crates/termpeek-import", features = ["mobaxterm_pw"] }
+termpeek-core = { path = "../crates/termpeek-core" }
+termpeek-store = { path = "../crates/termpeek-store" }
+
+[[bin]]
+name = "mobaxterm_parse"
+path = "fuzz_targets/mobaxterm_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ssh_config_parse"
+path = "fuzz_targets/ssh_config_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "mobaxterm_pw"
+path = "fuzz_targets/mobaxterm_pw.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "osc7_feed"
+path = "fuzz_targets/osc7_feed.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "known_hosts"
+path = "fuzz_targets/known_hosts.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pathsafe"
+path = "fuzz_targets/pathsafe.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "store_files"
+path = "fuzz_targets/store_files.rs"
+test = false
+doc = false
+bench = false

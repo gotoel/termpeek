@@ -1,0 +1,4 @@
+# Build output stays next to the source (overrides a CARGO_TARGET_DIR set elsewhere).
+# Relative paths here are relative to the folder that contains .cargo/.
+[build]
+target-dir = "target"

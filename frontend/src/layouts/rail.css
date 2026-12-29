@@ -1,0 +1,271 @@
+/* Rail layout chrome and shape. */
+[data-layout="rail"] {
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --row-h: calc(27px * var(--ui-scale));
+}
+
+.rail {
+  display: grid;
+  height: 100%;
+  width: 100%;
+  grid-template-rows: minmax(0, 1fr) var(--statusbar-h);
+  grid-template-columns: 52px auto minmax(0, 1fr);
+  grid-template-areas: "rail side main" "status status status";
+}
+
+/* ---- icon strip -------------------------------------------------------- */
+.r-rail {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  background: var(--bg-raised);
+  border-right: 1px solid var(--border);
+}
+.r-btn,
+.r-menu .menu-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  color: var(--text-dim);
+}
+.r-menu .menu-btn {
+  color: var(--accent-fg);
+  margin-bottom: 6px;
+}
+.r-btn:hover,
+.r-menu .menu-btn:hover,
+.r-menu .menu-btn[aria-expanded="true"] {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.r-btn.on {
+  color: var(--accent-fg);
+  background: var(--bg-selected);
+}
+.r-sep {
+  width: 22px;
+  height: 1px;
+  margin: 5px 0;
+  background: var(--border-strong);
+}
+.r-badge {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  min-width: 15px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: 600 calc(11px * var(--ui-scale))/calc(15px * var(--ui-scale)) var(--font-ui);
+  text-align: center;
+}
+
+/* ---- session list ------------------------------------------------------ */
+.r-side {
+  grid-area: side;
+  width: calc(320px * var(--ui-scale));
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+}
+.r-side[hidden],
+.r-keep[hidden] {
+  display: none;
+}
+.r-keep {
+  flex: 1;
+  min-height: 0;
+}
+.r-conn {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.r-side .panel-toolbar {
+  gap: 6px;
+  padding: 12px 10px 10px 12px;
+}
+.r-side .filter {
+  height: calc(32px * var(--ui-scale));
+  border-color: var(--border-strong);
+}
+.r-side .filter:focus-within {
+  border-color: var(--focus);
+}
+.r-side .tree {
+  padding: 0 6px 12px;
+}
+.r-side .tree-row {
+  gap: 8px;
+  border-radius: var(--radius-sm);
+}
+.r-side .tree-row.folder {
+  min-height: calc(30px * var(--ui-scale));
+  font-size: calc(14px * var(--ui-scale));
+}
+/* Built-in icons: a heavier line and a light fill in the folder's own colour. */
+.r-side .folder-icon svg,
+.r-side .host-icon svg {
+  stroke-width: 2;
+}
+.r-side .folder-icon svg path:first-child {
+  fill: currentColor;
+  fill-opacity: 0.24;
+}
+
+/* ---- terminal and dock -------------------------------------------------- */
+.r-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--term-bg);
+}
+.r-tabs {
+  height: calc(38px * var(--ui-scale));
+  flex: none;
+  display: flex;
+  min-width: 0;
+  background: var(--bg-app);
+  border-bottom: 1px solid var(--border);
+}
+.rail .tab {
+  border-right: 1px solid var(--border);
+}
+.rail .tab.on {
+  background: var(--term-bg);
+  margin-bottom: -1px;
+}
+.rail .tab.on .tab-label {
+  color: var(--term-fg);
+}
+.rail .tab.on::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--accent);
+}
+.r-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0 6px;
+  flex: none;
+}
+.r-panes {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.r-dock {
+  height: clamp(150px, 32%, calc(320px * var(--ui-scale)));
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border);
+}
+.r-dtabs {
+  height: calc(34px * var(--ui-scale));
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--border);
+}
+.r-dtab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  color: var(--text-muted);
+}
+.r-dtab:hover {
+  color: var(--text);
+}
+.r-dtab.on {
+  color: var(--accent-fg);
+}
+.r-dtab.on::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--accent);
+}
+.r-count {
+  font-size: calc(11px * var(--ui-scale));
+  font-weight: 600;
+}
+.r-dclose {
+  margin-left: auto;
+  align-self: center;
+}
+.r-dbody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+}
+/* The dock is wide and low: buttons, path and "follow" share one line. */
+.r-dbody .remote-files:not(.empty) {
+  display: grid;
+  grid-template-columns: auto minmax(120px, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+.r-dbody .file-head,
+.r-dbody .file-list {
+  grid-column: 1 / -1;
+}
+.r-dbody .files-toolbar .icon-btn {
+  flex-shrink: 0;
+  min-width: calc(24px * var(--ui-scale));
+}
+.r-dbody .ficon.dir path {
+  fill: currentColor;
+  fill-opacity: 0.24;
+}
+
+.r-status {
+  grid-area: status;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--status-bg);
+  color: var(--status-text);
+  font-size: calc(12px * var(--ui-scale));
+}
+.r-status .status-item {
+  padding: 0 9px;
+}
+
+@media (max-width: 980px) {
+  .rail .hide-narrow {
+    display: none;
+  }
+  .r-side {
+    width: 250px;
+  }
+}

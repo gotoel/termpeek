@@ -1,0 +1,74 @@
+[package]
+name = "termpeek-core"
+version = "0.1.0"
+description = "SSH core for Termpeek: connections, auth, host keys, shells, cwd tracking, SFTP, jump hosts, forwards. No Tauri dependency."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+# Pure-Rust SSH client. Default features are off so we can
+# pick `ring` instead of `aws-lc-rs` (no cmake/C toolchain needed on Windows
+# and macOS builders) and leave out zlib compression and ML-DSA keys.
+# `cipher-aes-cbc`, `hash-sha1` and `kex-dh` stay compiled in because the
+# per-session `legacy_algos` opt-in (S9) needs CBC, hmac-sha1, ssh-rsa and
+# group14-sha1; they are excluded from the negotiated lists unless opted in.
+russh = { version = "0.66.2", default-features = false, features = [
+    "ring",
+    "cipher-aes-cbc",
+    "cipher-aes-ctr",
+    "cipher-aes-gcm",
+    "hash-sha1",
+    "kex-dh",
+    # Post-quantum hybrid sntrup761x25519 (OpenSSH 9.0 to 9.9 default).
+    "kex-sntrup",
+    "kex-ecdh",
+    "kex-mlkem",
+    "key-ecdsa",
+    "key-rsa",
+    "key-encryption",
+] }
+# Async runtime; russh is built on it.
+tokio = { version = "1.54", features = ["net", "time", "sync", "rt", "macros", "io-util", "fs"] }
+# Secret wrapper types (S3): no Debug leakage, zeroized on drop.
+secrecy = "0.10.3"
+# Explicit zeroizing of buffers that briefly hold key files (S3).
+zeroize = "1.9"
+# Derive for the crate's single error enum.
+thiserror = "2.0"
+# Object-safe async traits for the caller-supplied Prompter / CredentialSource.
+async-trait = "0.1.92"
+# Base64 for hashed known_hosts entries (already in russh's dependency tree).
+data-encoding = "2.11"
+# HMAC-SHA1 for hashed known_hosts entries `|1|salt|hash` (OpenSSH format; not
+# used for anything security-critical beyond host lookup). Already in russh's tree.
+hmac = "0.13"
+sha1 = "0.11"
+# Logging facade; never fed secrets.
+log = "0.4"
+# SFTP client. Runs over any AsyncRead+AsyncWrite,
+# i.e. a russh `sftp` subsystem channel. No default features; brings in
+# dashmap, jiff and serde_bytes (small, pure Rust, permissive licences).
+russh-sftp = { version = "4.0.0", default-features = false }
+# CancellationToken for transfers and forwards. Already in the tree via
+# russh-sftp and russh.
+tokio-util = { version = "0.7.20", default-features = false }
+# Random v4 ids for transfers (docs/ipc.md: ids are UUIDs minted in Rust).
+# Already in the workspace via termpeek-store and src-tauri.
+uuid = { version = "1", features = ["v4"] }
+# Random fake X11 cookies. Already in the tree via russh.
+getrandom = "0.4"
+
+[dev-dependencies]
+# Temp dirs for known_hosts and path-safety tests.
+tempfile = "3.27"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "process"] }
+# Content hashes in transfer round-trip tests. Already in russh's tree.
+sha2 = "0.11"
+
+# Property-based robustness tests (tests/fuzz_props.rs).
+proptest = "1"

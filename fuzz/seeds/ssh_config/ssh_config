@@ -1,0 +1,26 @@
+# sample config
+Host app-prod-01
+    HostName 10.0.0.11
+    User deploy
+    Port 2200
+    IdentityFile ~/.ssh/id_ed25519
+    CertificateFile ~/.ssh/id_ed25519-cert.pub
+    ForwardX11 yes
+    ForwardAgent yes
+
+Host db
+    HostName app-db-01
+    User dba
+    ProxyJump jump@bastion-01:22,gw2
+    LocalForward 5432 app-db-01:5432
+
+Host *.internal
+    User svc
+
+Host weird=name
+    HostName weird-host
+
+Match exec "true"
+    User shouldbeignored
+
+Include ~/.ssh/extra/*.conf

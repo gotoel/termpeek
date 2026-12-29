@@ -1,0 +1,40 @@
+[package]
+name = "termpeek-store"
+version = "0.1.0"
+description = "Session list, settings and OS credential store wrapper. No Tauri, no network."
+edition.workspace = true
+license.workspace = true
+# Not inherited: keyring 4.x (the current major) requires Rust 1.88, above the workspace's 1.85.
+rust-version = "1.88"
+
+[lints]
+workspace = true
+
+[features]
+# Exposes the in-memory credential backend so other crates' tests can use it.
+# Never enable in release builds: it is a non-persistent fake.
+test-support = []
+
+[dependencies]
+# Serialisation of sessions.json / settings.json and the IPC types (camelCase, tagged unions).
+serde = { version = "1", features = ["derive"] }
+# The on-disk format and migrations operate on JSON values.
+serde_json = "1"
+# Random v4 ids for sessions, forwards and credentials, and strict parsing of supplied ids.
+uuid = { version = "1", features = ["v4"] }
+# Derives Display/Error for the single user-safe error enum.
+thiserror = "2"
+# Resolves the per-OS application config directory (XDG, ~/Library, %APPDATA%).
+directories = "6"
+# SecretString wrapper: zeroized on drop, no Debug/Serialize leak (S3). Re-exports zeroize.
+secrecy = "0.10"
+# OS credential store (S2). Default feature `v1` = native backends only: macOS Keychain,
+# Windows Credential Manager, Secret Service over pure-Rust zbus on Linux/BSD. No file fallback.
+keyring = "4.2"
+
+[dev-dependencies]
+# Temporary config directories in unit tests.
+tempfile = "3"
+
+# Property-based robustness tests (tests/fuzz_props.rs).
+proptest = "1"

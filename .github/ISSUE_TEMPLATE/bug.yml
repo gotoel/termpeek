@@ -1,0 +1,40 @@
+name: Bug
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove real host names, addresses and user names from anything you paste.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect to ...
+        2. Click ...
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Termpeek version
+      description: At the bottom left of Settings.
+    validations: { required: true }
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+    validations: { required: true }
+  - type: input
+    id: server
+    attributes:
+      label: SSH server, if it matters
+      placeholder: OpenSSH 9.6 on Ubuntu 24.04
+  - type: textarea
+    id: extra
+    attributes:
+      label: Error messages or screenshots

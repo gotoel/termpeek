@@ -1,0 +1,93 @@
+[package]
+name = "termpeek-app"
+version = "0.1.1"
+description = "Termpeek SSH client (Tauri shell: command layer, capabilities, CSP)"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+default-run = "termpeek-app"
+
+[lib]
+name = "termpeek_app_lib"
+path = "src/lib.rs"
+
+[[bin]]
+name = "termpeek-app"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }
+
+[dependencies]
+# No default features we do not need: no tray, no devtools in release, no remote IPC.
+tauri = { version = "2.13.1", features = [] }
+# Dialog plugin is registered for Rust-side use only (pick_upload_files,
+# pick_download_dir, import_pick_file). No dialog permission is granted to the
+# webview in capabilities/default.json.
+tauri-plugin-dialog = "2.9.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+thiserror = "2"
+# S3: secret-bearing values (passwords, passphrases, master password) are held in
+# SecretString, which zeroizes on drop and has a redacting Debug.
+secrecy = { version = "0.10", features = ["serde"] }
+
+# The three workspace crates this command layer delegates to (docs/ipc.md).
+termpeek-core = { path = "../crates/termpeek-core" }
+termpeek-store = { path = "../crates/termpeek-store" }
+termpeek-import = { path = "../crates/termpeek-import" }
+# Already in the tree via Tauri and termpeek-core: spawn_blocking for keyring and
+# file I/O, oneshot channels for prompt replies, timeouts.
+tokio = { version = "1.54", features = ["rt", "sync", "time", "macros", "net", "io-util"] }
+# Implementing termpeek-core's object-safe async Prompter / CredentialSource traits.
+async-trait = "0.1.92"
+# Local terminal tabs (docs/design.md, "Local terminals"): ConPTY on Windows, forkpty elsewhere. MIT.
+portable-pty = "0.9"
+# Logging facade (already in the tree); never fed secrets.
+log = "0.4"
+# `open_external`: strict URL parsing (scheme, host) before anything is opened.
+# Already in the tree via Tauri.
+url = "2.5"
+# Session logs: finds secrets to leave out (src/redact.rs). Linear time on
+# hostile input. Already in the tree via Tauri.
+regex = "1.13"
+# `open_external`: hands an already-validated http(s) URL to the OS opener
+# (xdg-open/gio on Linux, ShellExecuteW on Windows, `open` on macOS) as one
+# argument; no shell. Small, no default features needed. MIT.
+open = "5"
+# `fonts_list`: enumerates installed font families (names and the monospace
+# flag only) in pure Rust; nothing is loaded into the webview. MIT.
+fontdb = { version = "0.23", default-features = false, features = ["std", "fs", "memmap", "fontconfig"] }
+# Sharing connections: encrypts the exported file under a one-time code
+# (src/ipc/share.rs). Pure Rust, no cargo features needed. MIT/Apache-2.0.
+age = { version = "0.13", default-features = false }
+# `termpeek user@host` while Termpeek is open goes to the open window. MIT/Apache-2.0.
+tauri-plugin-single-instance = "2.4"
+
+[features]
+default = ["mobaxterm_pw"]
+# MobaXterm saved-password decryption on import (docs/design.md, "MobaXterm import"). Off by
+# default: without it `import_commit` with `mode: "decrypt"` returns `unsupported`.
+mobaxterm_pw = ["termpeek-import/mobaxterm_pw"]
+# Allows demo mode (TERMPEEK_DEMO_DIR, see README "Demo mode") in release
+# builds. Debug builds always honour TERMPEEK_DEMO_DIR; release builds ignore it
+# unless built with this feature.
+demo = []
+
+# Debug-only console forwarding (lib.rs); same version tauri/wry already use.
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = "3.1"
+
+[dev-dependencies]
+# In-memory credential backend for tests (never in release builds).
+termpeek-store = { path = "../crates/termpeek-store", features = ["test-support"] }
+tempfile = "3"
+# Content hashes in transfer round-trip tests and the MobaXterm check value.
+# Already in the tree via russh.
+sha2 = "0.11"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "time", "sync"] }
+
+[lints]
+workspace = true

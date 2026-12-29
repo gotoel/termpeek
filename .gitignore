@@ -1,0 +1,10 @@
+target/
+node_modules/
+dist/
+.DS_Store
+*.log
+tests/docker/.secrets/
+
+# Local notes, never published
+/internal/
+/.claude/

@@ -1,0 +1,46 @@
+[package]
+name = "termpeek-import"
+version = "0.1.0"
+description = "MobaXterm and OpenSSH config import for Termpeek: pure parsing and decryption. No Tauri, no network."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[features]
+# Off by default. MobaXterm password/credential decryption (docs/design.md, "MobaXterm import").
+# Pulls in the crypto crates only when the command layer actually needs it.
+mobaxterm_pw = ["dep:aes", "dep:cfb8", "dep:sha2", "dep:base64", "dep:secrecy", "dep:zeroize"]
+
+[dependencies]
+# Derive Display/Error for the single user-safe error enum (matches the rest of the workspace).
+thiserror = "2"
+# MobaXterm .ini / .mxtsessions files are Windows-1252 (with UTF-8/UTF-16 BOM variants).
+# encoding_rs is the vetted Mozilla decoder; its WINDOWS_1252 mapping is total (never fails),
+# which is exactly what we need for untrusted input (S12).
+encoding_rs = "0.8"
+
+# --- mobaxterm_pw feature only (RustCrypto; no home-made primitives, S3) ---
+# AES-256 block cipher. Versions chosen to share the `cipher`/`digest` generation
+# already pulled in by termpeek-core (sha1 0.11 / hmac 0.13), so the lockfile keeps one copy.
+aes = { version = "0.9", optional = true }
+# CFB8 stream mode used by MobaXterm's master-password scheme (segment size 8 bits).
+cfb8 = { version = "0.9", optional = true }
+# SHA-512: the master-password key is SHA512(master)[..32].
+sha2 = { version = "0.11", optional = true }
+# Base64 for the master-password ciphertext encoding.
+base64 = { version = "0.23", optional = true }
+# Secret wrapper for the master password input and decrypted output (S1, S3): no Debug/Display.
+secrecy = { version = "0.10", optional = true }
+# Zeroize intermediates (derived key, decoded bytes, plaintext buffers) (S3).
+zeroize = { version = "1", optional = true }
+
+[dev-dependencies]
+# Byte-for-byte fixture reads in tests.
+tempfile = "3"
+
+# Property-based robustness tests (tests/fuzz_props.rs).
+proptest = "1"

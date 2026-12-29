@@ -1,0 +1,50 @@
+# Termpeek integration-test SSH hosts. Run ./setup.sh first (generates .secrets/).
+#
+#   target   modern OpenSSH; key, cert (user CA), password, keyboard-interactive
+#   bastion  same config; also on the `inner` network, so it can reach `hidden`
+#   hidden   same config; only on the internal `inner` network, no published
+#            port: reachable only through bastion (ProxyJump / direct-tcpip)
+#   legacy   only ssh-rsa host key, CBC ciphers, diffie-hellman-group14-sha1
+#
+# Ports are published on 127.0.0.1 only.
+name: termpeek-test
+
+x-sshd: &sshd
+  build: ./image
+  image: termpeek-test-sshd:latest
+  restart: "no"
+  volumes:
+    - ./.secrets:/secrets:ro
+
+services:
+  target:
+    <<: *sshd
+    hostname: target
+    environment: { HOST_NAME: target, SSHD_PROFILE: modern }
+    networks: [outer]
+    ports: ["127.0.0.1:${TERMPEEK_TEST_TARGET_PORT:-42201}:22"]
+
+  bastion:
+    <<: *sshd
+    hostname: bastion
+    environment: { HOST_NAME: bastion, SSHD_PROFILE: modern }
+    networks: [outer, inner]
+    ports: ["127.0.0.1:${TERMPEEK_TEST_BASTION_PORT:-42202}:22"]
+
+  hidden:
+    <<: *sshd
+    hostname: hidden
+    environment: { HOST_NAME: hidden, SSHD_PROFILE: modern }
+    networks: [inner]
+
+  legacy:
+    <<: *sshd
+    hostname: legacy
+    environment: { HOST_NAME: legacy, SSHD_PROFILE: legacy }
+    networks: [outer]
+    ports: ["127.0.0.1:${TERMPEEK_TEST_LEGACY_PORT:-42203}:22"]
+
+networks:
+  outer: {}
+  inner:
+    internal: true

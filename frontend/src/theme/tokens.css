@@ -1,0 +1,59 @@
+/*
+  Token names. Themes (src/theme/themes.ts) assign colour values at runtime;
+  the values below are only a fallback so the page is legible before the
+  first theme is applied. Layout shape tokens (radii, density, sizes) are
+  set per layout through [data-layout] in src/layouts/*.css, never by themes.
+*/
+:root {
+  /* surfaces */
+  --bg-app: #1c1a18;
+  --bg-panel: #262321;
+  --bg-raised: #33302c;
+  --bg-well: #1e1c1a;
+  --bg-hover: #3d3934;
+  --bg-selected: #433d36;
+  --border: #3a3632;
+  --border-strong: #55504a;
+  /* text */
+  --text: #ebe5dc;
+  --text-muted: #c2baae;
+  --text-dim: #b5ad9f;
+  /* accent and status */
+  --accent: #e8a33d;
+  --accent-text: #1f1608;
+  --accent-fg: #eeb055;
+  --ok: #8cc56f;
+  --warn: #e6c46a;
+  --err: #f49a8f;
+  /* environment tags */
+  --env-prod: #f49a8f;
+  --env-staging: #e6c46a;
+  --env-dev: #8fbfe8;
+  /* bars */
+  --status-bg: #33302c;
+  --status-text: #ebe5dc;
+  --pane-head: #201e1c;
+  --pane-head-text: #ebe5dc;
+  --pane-head-dim: #b5ad9f;
+  --focus: #e8a33d;
+  --broadcast: #c0392b;
+  --broadcast-text: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.45);
+  /* terminal */
+  --term-bg: #151413;
+  --term-fg: #d9d3c9;
+  --term-cursor: #e8a33d;
+  --term-selection: #4a443c;
+  --ansi-0: #8a8378; --ansi-1: #f08a7e; --ansi-2: #9ccc7a; --ansi-3: #e6c46a;
+  --ansi-4: #82b4e8; --ansi-5: #d8a0c0; --ansi-6: #76c9c1; --ansi-7: #d9d3c9;
+  --ansi-8: #a39b8f; --ansi-9: #ffa59a; --ansi-10: #b5e08f; --ansi-11: #f2d488;
+  --ansi-12: #a1c8f2; --ansi-13: #e7b9d4; --ansi-14: #97ddd6; --ansi-15: #f4efe7;
+
+  /* shape: overridden per layout */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --row-h: calc(24px * var(--ui-scale));
+  /* fonts: --font-ui, --font-mono, --font-size-ui and --ui-scale are set by src/theme/fonts.ts */
+  --ui-scale: 1;
+}

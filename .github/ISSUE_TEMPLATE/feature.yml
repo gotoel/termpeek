@@ -1,0 +1,15 @@
+name: Feature request
+description: Something Termpeek should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The task, not only the solution you have in mind.
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+      description: If another client does this well, say which one.
