@@ -17,7 +17,7 @@ workspace = true
 # `cipher-aes-cbc`, `hash-sha1` and `kex-dh` stay compiled in because the
 # per-session `legacy_algos` opt-in (S9) needs CBC, hmac-sha1, ssh-rsa and
 # group14-sha1; they are excluded from the negotiated lists unless opted in.
-russh = { version = "0.66.2", default-features = false, features = [
+russh = { version = "0.67.1", default-features = false, features = [
     "ring",
     "cipher-aes-cbc",
     "cipher-aes-ctr",
