@@ -59,7 +59,7 @@ regex = "1.13"
 open = "5"
 # `fonts_list`: enumerates installed font families (names and the monospace
 # flag only) in pure Rust; nothing is loaded into the webview. MIT.
-fontdb = { version = "0.23", default-features = false, features = ["std", "fs", "memmap", "fontconfig"] }
+fontdb = { version = "0.24", default-features = false, features = ["std", "fs", "memmap", "fontconfig"] }
 # Sharing connections: encrypts the exported file under a one-time code
 # (src/ipc/share.rs). Pure Rust, no cargo features needed. MIT/Apache-2.0.
 age = { version = "0.13", default-features = false }
